@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Premium — Akril katalog</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1015;--bg2:#16181F;--surface:#1A1D26;--s2:#20232E;--line:rgba(255,255,255,.08);--ls:rgba(255,255,255,.14);--text:#F3F5FA;--muted:#9AA0AD;--dim:#616776;--cta:#F3F5FA;--ink:#12131A;--ok:#5FD08A;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 55% at 50% -8%,var(--bg2),var(--bg) 55%) fixed,var(--bg);color:var(--text);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative}
+.view{display:none}.view.on{display:block;animation:fade .28s both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hd{position:sticky;top:0;z-index:20;padding:calc(16px + var(--safe-t)) 18px 12px;background:linear-gradient(180deg,var(--bg2) 62%,transparent);display:flex;align-items:center;gap:12px}
+.back{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.back svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:conic-gradient(#E8321F,#F5C518,#4FB447,#2FA6E8,#D6247E,#E8321F);box-shadow:0 0 10px rgba(255,255,255,.35)}
+.brand h1{font-family:'Space Grotesk';font-weight:700;font-size:18px;letter-spacing:.5px}
+.hd .sub{margin-left:auto;color:var(--dim);font-family:'Space Mono';font-size:11px}
+
+/* HOME */
+.hero{padding:26px 20px 8px}
+.hero .eyebrow{font-family:'Space Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.hero h2{font-family:'Space Grotesk';font-weight:700;font-size:30px;line-height:1.1;margin-top:10px}
+.hero p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:12px;max-width:34ch}
+.tiles{padding:20px 18px 8px;display:flex;flex-direction:column;gap:14px}
+.tile{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;background:var(--surface);min-height:128px;display:flex;align-items:flex-end;transition:transform .15s,border-color .2s}
+.tile:active{transform:scale(.985)}
+.tile.soon{opacity:.85}
+.tile .bgc{position:absolute;inset:0;z-index:0}
+.tile .body{position:relative;z-index:2;padding:18px 20px;width:100%}
+.tile .k{font-family:'Space Mono';font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.tile .t{font-family:'Space Grotesk';font-weight:700;font-size:23px;margin-top:3px;display:flex;align-items:center;gap:10px}
+.tile .n{color:rgba(255,255,255,.8);font-size:13px;margin-top:4px}
+.tile .arrow{position:absolute;right:18px;top:18px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18)}
+.tile .arrow svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
+.tag{font-family:'Space Mono';font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);letter-spacing:.5px}
+.swrow{position:absolute;inset:0;display:flex;z-index:0}
+.swrow div{flex:1}
+.scrim-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,16,21,.72),rgba(15,16,21,.35) 60%,rgba(15,16,21,.7))}
+.aboutbtn{display:flex;align-items:center;gap:13px;margin:8px 18px calc(26px + var(--safe-b));padding:15px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;cursor:pointer;text-decoration:none;color:var(--text);transition:transform .14s,border-color .2s}
+.aboutbtn:active{transform:scale(.985)}
+.aboutbtn:hover{border-color:var(--ls)}
+.aboutbtn .ci{width:40px;height:40px;border-radius:11px;background:var(--s2);display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.aboutbtn .tx{flex:1;min-width:0}
+.aboutbtn .tx b{font-size:14.5px;font-family:'Space Grotesk';font-weight:600}
+.aboutbtn .tx small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.aboutbtn .ar{width:30px;height:30px;border-radius:50%;background:var(--s2);display:grid;place-items:center;flex:0 0 auto}
+.aboutbtn .ar svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2.2}
+
+/* CATALOG */
+.search{margin:0 18px;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:12px 14px 12px 40px;font-family:'Space Mono';font-size:14px}
+.search input::placeholder{color:var(--dim);font-family:Inter}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--dim);fill:none;stroke-width:2}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;white-space:nowrap;cursor:pointer;transition:.16s}
+.cat.on{background:var(--text);color:var(--ink);border-color:var(--text);font-weight:600}
+.meta{display:flex;justify-content:space-between;padding:16px 18px 10px}
+.meta span{font-family:'Space Mono';font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px calc(30px + var(--safe-b))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .14s}
+.card:active{transform:scale(.975)}
+.chip{aspect-ratio:1/.82;width:100%;position:relative;border-bottom:1px solid rgba(0,0,0,.25);background:var(--s2)}
+.chip img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:11px 12px}
+.info .code{font-family:'Space Mono';font-weight:700;font-size:13px}
+.info .name{font-size:12.5px;color:var(--muted);margin-top:2px}
+.info .price{font-family:'Space Mono';font-size:12px;margin-top:7px}
+.info .price span{color:var(--dim);font-size:11px}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:44px 20px;font-size:14px;line-height:1.6}
+
+/* soon view */
+.soonwrap{text-align:center;padding:70px 30px}
+.soonwrap .ic{width:74px;height:74px;border-radius:20px;margin:0 auto 20px;display:grid;place-items:center;font-size:34px;border:1px solid var(--line);background:var(--surface)}
+.soonwrap h3{font-family:'Space Grotesk';font-weight:700;font-size:24px}
+.soonwrap p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:12px}
+
+/* SHEET */
+.scrim{position:fixed;inset:0;background:rgba(6,7,10,.62);z-index:60;opacity:0;pointer-events:none;transition:.25s}.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:480px;margin:0 auto;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--ls);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.75,.2,1);max-height:93dvh;overflow-y:auto;padding-bottom:calc(20px + var(--safe-b))}
+.sheet.on{transform:none}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--ls);margin:10px auto 4px}
+.dimg{margin:14px 20px 0;border-radius:14px;overflow:hidden;aspect-ratio:1/.64;background:var(--s2)}
+.dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px 0}
+.dcode{font-family:'Space Mono';font-weight:700;font-size:14px;color:var(--dim)}
+.dname{font-family:'Space Grotesk';font-weight:600;font-size:23px;margin-top:2px}
+.dstock{flex:0 0 auto;font-family:'Space Mono';font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid var(--line)}
+.dstock.ok{color:var(--ok);border-color:rgba(95,208,138,.35)}
+.rows{padding:16px 20px 0;display:flex;flex-direction:column;gap:1px}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row .k{color:var(--muted)}.row .v{font-family:'Space Mono'}
+.prow{display:flex;align-items:baseline;gap:8px;padding:18px 20px 0}
+.prow .big{font-family:'Space Grotesk';font-weight:700;font-size:26px}
+.prow .u{color:var(--dim);font-family:'Space Mono';font-size:13px}
+.cta{padding:18px 20px 0;display:flex;gap:10px}
+.btn{flex:1;padding:15px;border-radius:13px;border:none;background:var(--cta);color:var(--ink);font-family:'Space Grotesk';font-weight:600;font-size:15px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.g{flex:0 0 auto;background:var(--surface);color:var(--text);border:1px solid var(--line);padding:15px 18px}
+.cform{padding:14px 20px 0}.cform .lbl{font-family:'Space Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.cform input{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;padding:12px 14px;font-size:14px;margin-bottom:9px}
+.cform input:focus{outline:none;border-color:var(--ls)}
+.citem{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.citem img{width:44px;height:44px;border-radius:9px;object-fit:cover;flex:0 0 auto}
+.citem .t{flex:1;min-width:0}.citem .t b{font-family:'Space Mono';font-size:13px}.citem .t small{display:block;color:var(--muted);font-size:12px}
+.citem .rm{background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer}
+.done{text-align:center;padding:40px 24px 12px}
+.done .ck{width:62px;height:62px;border-radius:50%;margin:0 auto 16px;background:rgba(95,208,138,.14);color:var(--ok);display:grid;place-items:center;font-size:30px;border:1px solid rgba(95,208,138,.4)}
+.done h3{font-family:'Space Grotesk';font-weight:600;font-size:20px}.done p{color:var(--muted);font-size:14px;margin:8px 0 20px}
+.fab{position:fixed;right:18px;bottom:calc(20px + var(--safe-b));z-index:50;background:var(--cta);color:var(--ink);border:none;border-radius:14px;padding:13px 16px;font-family:'Space Grotesk';font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;display:none;align-items:center;gap:8px}
+.fab.on{display:flex}
+.fab .n{background:var(--ink);color:var(--cta);border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;font-family:'Space Mono';padding:0 5px}
+.mapwrap{margin:10px 18px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative}
+.mapart{width:100%;height:190px;display:block}
+.mapaddr{position:absolute;left:12px;top:12px;background:rgba(15,16,21,.62);border:1px solid var(--line);backdrop-filter:blur(4px);padding:7px 11px;border-radius:10px;font-size:12.5px;font-family:'Space Mono'}
+.maplink{position:absolute;right:12px;bottom:12px;background:var(--cta);color:var(--ink);font-family:'Space Grotesk';font-weight:600;font-size:13px;padding:9px 13px;border-radius:11px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+.clist{padding:14px 18px 4px;display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;text-decoration:none;color:var(--text);cursor:pointer;transition:transform .12s}
+.crow:active{transform:scale(.99)}
+.crow .ci{width:38px;height:38px;border-radius:10px;background:var(--s2);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.crow b{font-size:14px}.crow small{display:block;color:var(--muted);font-size:12.5px;font-family:'Space Mono';margin-top:1px}
+.chbtn{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#2FA6E8,#1256A8);color:#fff;font-family:'Space Grotesk';font-weight:600;font-size:15px;padding:15px;border-radius:14px;cursor:pointer}
+.splash{position:fixed;inset:0;z-index:999;background:radial-gradient(120% 60% at 50% -10%,#1B1E29,#0F1015 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .55s ease,visibility .55s;}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash .slogo{width:min(56vw,230px);animation:spulse 1.9s ease-in-out infinite;filter:drop-shadow(0 6px 26px rgba(0,0,0,.5))}
+@keyframes spulse{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.splash .stag{font-family:'Space Mono';font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--dim)}
+</style></head><body>
+<div class="splash" id="splash">
+ <img class="slogo" src="logo.png" alt="PREMIUM">
+ <div class="stag">Akril · Orakal · Diod</div>
+</div>
+<div class="app">
+
+<!-- HOME -->
+<div class="view on" id="v-home">
+ <div class="hd"><div class="brand"><span class="dot"></span><h1>PREMIUM</h1></div><span class="sub">KATALOG'26</span></div>
+ <div class="hero">
+  <div class="eyebrow">Akril · Diod · Orakal</div>
+  <h2>Rang, yorug'lik va material — bir joyda.</h2>
+  <p>Toshkent bo'ylab reklama va interyer uchun materiallar. Bo'limni tanlang.</p>
+ </div>
+ <div class="tiles" id="tiles"></div>
+ <a class="aboutbtn" onclick="go('about');return false">
+  <span class="ci">📍</span>
+  <span class="tx"><b>Biz haqimizda</b><small>Manzil · aloqa · ish vaqti</small></span>
+  <span class="ar"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+ </a>
+</div>
+
+<!-- CATALOG (akril) -->
+<div class="view" id="v-akril">
+ <div class="hd"><div class="back" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><div class="brand"><h1>Akril</h1></div><span class="sub" id="ak-sub"></span></div>
+ <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Kod yoki rang (masalan 377)"></div>
+ <div class="cats" id="cats"></div>
+ <div class="meta"><span>Ranglar katalogi</span><span id="cnt"></span></div>
+ <div class="grid" id="grid"></div>
+</div>
+
+<!-- SOON -->
+<div class="view" id="v-diod">
+ <div class="hd"><div class="back" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><div class="brand"><h1>Diod</h1></div><span class="sub" id="di-sub"></span></div>
+ <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="di-q" placeholder="Tur yoki rang (masalan 5054)"></div>
+ <div class="cats" id="di-cats"></div>
+ <div class="meta"><span>Diod katalogi</span><span id="di-cnt"></span></div>
+ <div class="grid" id="di-grid"></div>
+</div>
+<div class="view" id="v-orakal">
+ <div class="hd"><div class="back" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><div class="brand"><h1>Orakal</h1></div><span class="sub" id="or-sub"></span></div>
+ <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="or-q" placeholder="Kod yoki rang (masalan 3158)"></div>
+ <div class="cats" id="or-cats"></div>
+ <div class="meta"><span>Ranglar katalogi</span><span id="or-cnt"></span></div>
+ <div class="grid" id="or-grid"></div>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about"><div class="hd"><div class="back" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><div class="brand"><h1>Biz haqimizda</h1></div></div>
+ <div class="hero"><h2>Sifatli materiallar, ishonchli xizmat.</h2><p>Premium — akril, diod va orakal materiallari. O'lchamga kesish, lazer o'yish va yetkazib berish.</p></div>
+
+ <div class="mapwrap">
+  <svg class="mapart" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+   <rect width="600" height="240" fill="#171A22"/>
+   <g stroke="#232734" stroke-width="26" stroke-linecap="round">
+     <path d="M-20 70 L620 40"/><path d="M-20 190 L620 165"/><path d="M120 -20 L150 260"/><path d="M430 -20 L410 260"/>
+   </g>
+   <g stroke="#2B303D" stroke-width="10" stroke-linecap="round">
+     <path d="M-20 125 L620 110"/><path d="M270 -20 L285 260"/><path d="M40 40 L560 200"/>
+   </g>
+   <g fill="#1C202A"><rect x="160" y="82" width="90" height="60" rx="6"/><rect x="300" y="130" width="80" height="55" rx="6"/><rect x="440" y="70" width="70" height="55" rx="6"/><rect x="60" y="150" width="70" height="55" rx="6"/></g>
+   <g transform="translate(300 108)">
+     <ellipse cx="0" cy="34" rx="16" ry="5" fill="rgba(0,0,0,.35)"/>
+     <path d="M0 30 C0 30 20 4 20 -12 A20 20 0 1 0 -20 -12 C-20 4 0 30 0 30 Z" fill="#E8321F"/>
+     <circle cx="0" cy="-12" r="7.5" fill="#fff"/>
+   </g>
+  </svg>
+  <div class="mapaddr">📍 Toshkent · Uchtepa</div>
+  <a class="maplink" onclick="openLink(SHOP.map)">🧭 Yo'l ko'rsatish</a>
+ </div>
+
+ <div class="clist">
+  <a class="crow" href="tel:+998991758585"><span class="ci">📞</span><div><b>Do'kon menejeri</b><small>+998 99 175 85 85</small></div></a>
+  <a class="crow" href="tel:+998999398585"><span class="ci">✂️</span><div><b>Lazer va Rover</b><small>+998 99 939 85 85</small></div></a>
+  <a class="crow" href="tel:+998976345544"><span class="ci">👔</span><div><b>Direktor</b><small>+998 97 634 55 44</small></div></a>
+  <a class="crow" onclick="openTG('https://t.me/PremiumRover')"><span class="ci">🛒</span><div><b>Buyurtma (Telegram)</b><small>@PremiumRover</small></div></a>
+  <a class="crow" onclick="openTG('https://t.me/Premiumad_Materials')"><span class="ci">💬</span><div><b>Direktor (Telegram)</b><small>@Premiumad_Materials</small></div></a>
+ </div>
+
+ <div style="padding:2px 20px 0"><div class="row"><span class="k">🕘 Ish vaqti</span><span class="v" style="font-family:Inter">Dush–Shan · 9:00–19:00</span></div></div>
+
+ <div style="padding:18px 18px calc(30px + var(--safe-b))"><a class="chbtn" onclick="openTG('https://t.me/Premium_Materials_channel')">📢 Telegram kanalimizga obuna</a></div>
+</div>
+
+<button class="fab" id="fab" onclick="openCart()">Savat <span class="n" id="fabn">0</span></button>
+</div>
+
+<div class="scrim" id="scrim" onclick="closeSheets()"></div>
+<!-- detail -->
+<div class="sheet" id="detail"><div class="grab"></div>
+ <div class="dimg" id="dimg"></div>
+ <div class="dhead"><div><div class="dcode" id="dcode"></div><div class="dname" id="dname"></div></div><div class="dstock ok">Sotuvda bor</div></div>
+ <div class="rows" id="drows"></div>
+ <div class="prow"><span class="big" id="dprice"></span></div>
+ <div class="cta"><button class="btn" onclick="addCart()">Savatga qo'shish</button><button class="btn g" onclick="contactMgr()">💬</button></div>
+</div>
+<!-- cart -->
+<div class="sheet" id="cart"><div class="grab"></div>
+ <div id="cartBody">
+  <div class="dhead"><div class="dname">Savat</div></div>
+  <div id="cartList"></div>
+  <div class="cform"><div class="lbl">Aloqa</div><input id="oName" placeholder="Ismingiz"><input id="oPhone" inputmode="tel" placeholder="Telefon (+998...)"></div>
+  <div class="cta"><button class="btn" id="oBtn" onclick="sendOrder()">Buyurtmani yuborish</button></div>
+ </div>
+ <div id="cartDone" style="display:none"><div class="done"><div class="ck">✓</div><h3>Buyurtmangiz qabul qilindi!</h3><p>Menejerimiz tez orada bog'lanadi.</p><button class="btn g" style="width:100%" onclick="contactMgr()">Menejerga yozish</button></div></div>
+</div>
+
+<script>
+const SHOP={name:"PREMIUM",manager:"PremiumRover",director:"Premiumad_Materials",channel:"Premium_Materials_channel",relay:"",
+ map:"https://yandex.ru/maps?whatshere%5Bpoint%5D=69.182496%2C41.289374&whatshere%5Bzoom%5D=19&z=19"};
+const PRODUCTS=[{"code": "635", "name": "Yashil", "cat": "yashil", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#1C8B00", "img": "akril/635.jpg"}, {"code": "801", "name": "Sutrang", "cat": "sutrang", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#B2A86A", "img": "akril/801.jpg"}, {"code": "814", "name": "Jigarrang", "cat": "jigarrang", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#4E0E04", "img": "akril/814.jpg"}, {"code": "835", "name": "Ko'k", "cat": "kok", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#003FA4", "img": "akril/835.jpg"}, {"code": "3288", "name": "Yashil", "cat": "yashil", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#005D4E", "img": "akril/3288.jpg"}, {"code": "3557", "name": "Pushti", "cat": "pushti", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#BF0036", "img": "akril/3557.jpg"}, {"code": "8135", "name": "Ko'k", "cat": "kok", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#05019B", "img": "akril/8135.jpg"}, {"code": "8267", "name": "To'q sariq", "cat": "toq", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#A04500", "img": "akril/8267.jpg"}, {"code": "P502", "name": "Qora", "cat": "qora", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#070B17", "img": "akril/P502.jpg"}, {"code": "100", "name": "Pushti", "cat": "pushti", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#940034", "img": "akril/100.jpg"}, {"code": "136", "name": "Qizil", "cat": "qizil", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#950001", "img": "akril/136.jpg"}, {"code": "206", "name": "To'q sariq", "cat": "toq", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#AD5400", "img": "akril/206.jpg"}, {"code": "235", "name": "Sariq", "cat": "sariq", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#CAA101", "img": "akril/235.jpg"}, {"code": "237", "name": "Sariq", "cat": "sariq", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#F5D400", "img": "akril/237.jpg"}, {"code": "266", "name": "To'q sariq", "cat": "toq", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#B00000", "img": "akril/266.jpg"}, {"code": "322", "name": "Ko'k", "cat": "kok", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#01089F", "img": "akril/322.jpg"}, {"code": "327", "name": "Ko'k", "cat": "kok", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#070186", "img": "akril/327.jpg"}, {"code": "347", "name": "Yashil", "cat": "yashil", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#015F0A", "img": "akril/347.jpg"}, {"code": "348", "name": "Yashil", "cat": "yashil", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#004918", "img": "akril/348.jpg"}, {"code": "377", "name": "Binafsha", "cat": "binafsha", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#610047", "img": "akril/377.jpg"}, {"code": "402", "name": "Oq", "cat": "oq", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#AFB2B0", "img": "akril/402.jpg"}, {"code": "425", "name": "Oq", "cat": "oq", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#A6A8A6", "img": "akril/425.jpg"}, {"code": "502", "name": "Qora", "cat": "qora", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#020308", "img": "akril/502.jpg"}, {"code": "504", "name": "Kulrang", "cat": "kulrang", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#53585C", "img": "akril/504.jpg"}, {"code": "505", "name": "Kulrang", "cat": "kulrang", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#4F5963", "img": "akril/505.jpg"}, {"code": "506", "name": "Qora", "cat": "qora", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#0D1426", "img": "akril/506.jpg"}, {"code": "617", "name": "Yashil", "cat": "yashil", "thick": "3mm", "size": "1.22m*2.44m", "price": "", "hex": "#006E12", "img": "akril/617.jpg"}];
+const CATS=[{"id": "all", "label": "Hammasi"}, {"id": "oq", "label": "Oq"}, {"id": "sutrang", "label": "Sutrang"}, {"id": "qora", "label": "Qora"}, {"id": "kulrang", "label": "Kulrang"}, {"id": "qizil", "label": "Qizil"}, {"id": "pushti", "label": "Pushti"}, {"id": "sariq", "label": "Sariq"}, {"id": "toq", "label": "To'q sariq"}, {"id": "jigarrang", "label": "Jigarrang"}, {"id": "yashil", "label": "Yashil"}, {"id": "kok", "label": "Ko'k"}, {"id": "binafsha", "label": "Binafsha"}];
+const THUMBS=["akril/635.jpg", "akril/801.jpg", "akril/814.jpg", "akril/835.jpg", "akril/3288.jpg", "akril/3557.jpg"];
+const CATS_OR=[{"id": "all", "label": "Hammasi"}, {"id": "oq", "label": "Oq"}, {"id": "sutrang", "label": "Sutrang"}, {"id": "kulrang", "label": "Kulrang"}, {"id": "qora", "label": "Qora"}, {"id": "qizil", "label": "Qizil"}, {"id": "pushti", "label": "Pushti"}, {"id": "toq", "label": "To'q sariq"}, {"id": "sariq", "label": "Sariq"}, {"id": "jigarrang", "label": "Jigarrang"}, {"id": "yashil", "label": "Yashil"}, {"id": "kok", "label": "Ko'k"}, {"id": "binafsha", "label": "Binafsha"}];
+const THUMBS_OR=["orakal/3132.jpg", "orakal/3159.jpg", "orakal/3151.jpg", "orakal/3158.jpg", "orakal/3390.jpg", "orakal/3182.jpg"];
+const PRODUCTS_OR=[{"code": "3001", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3001.jpg"}, {"code": "3002", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3002.jpg"}, {"code": "3003", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3003.jpg"}, {"code": "3004", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3004.jpg"}, {"code": "3007", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3007.jpg"}, {"code": "3008", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3008.jpg"}, {"code": "3010", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3010.jpg"}, {"code": "3011", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/3011.jpg"}, {"code": "3012", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3012.jpg"}, {"code": "3013", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3013.jpg"}, {"code": "3014", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3014.jpg"}, {"code": "3015", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3015.jpg"}, {"code": "3016", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3016.jpg"}, {"code": "3017", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3017.jpg"}, {"code": "3018", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3018.jpg"}, {"code": "3019", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3019.jpg"}, {"code": "3020", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3020.jpg"}, {"code": "3023", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3023.jpg"}, {"code": "3024", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3024.jpg"}, {"code": "3025", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3025.jpg"}, {"code": "3026", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3026.jpg"}, {"code": "3028", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3028.jpg"}, {"code": "3030", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3030.jpg"}, {"code": "3031", "name": "Qora", "cat": "qora", "price": "", "thick": "", "size": "", "img": "orakal/3031.jpg"}, {"code": "3032", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3032.jpg"}, {"code": "3034", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3034.jpg"}, {"code": "3035", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3035.jpg"}, {"code": "3036", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3036.jpg"}, {"code": "3037", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3037.jpg"}, {"code": "3038", "name": "Qora", "cat": "qora", "price": "", "thick": "", "size": "", "img": "orakal/3038.jpg"}, {"code": "3039", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3039.jpg"}, {"code": "3041", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3041.jpg"}, {"code": "3051", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3051.jpg"}, {"code": "3052", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3052.jpg"}, {"code": "3053", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3053.jpg"}, {"code": "3055", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3055.jpg"}, {"code": "3057", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3057.jpg"}, {"code": "3058", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3058.jpg"}, {"code": "3059", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3059.jpg"}, {"code": "3060", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3060.jpg"}, {"code": "3061", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3061.jpg"}, {"code": "3062", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3062.jpg"}, {"code": "3063", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3063.jpg"}, {"code": "3065", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3065.jpg"}, {"code": "3068", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3068.jpg"}, {"code": "3069", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3069.jpg"}, {"code": "3071", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3071.jpg"}, {"code": "3074", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3074.jpg"}, {"code": "3075", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3075.jpg"}, {"code": "3080", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3080.jpg"}, {"code": "3089", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3089.jpg"}, {"code": "3091", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3091.jpg"}, {"code": "3098", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3098.jpg"}, {"code": "3132", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/3132.jpg"}, {"code": "3135", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3135.jpg"}, {"code": "3136", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3136.jpg"}, {"code": "3140", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3140.jpg"}, {"code": "3141", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3141.jpg"}, {"code": "3142", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3142.jpg"}, {"code": "3143", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3143.jpg"}, {"code": "3144", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3144.jpg"}, {"code": "3145", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3145.jpg"}, {"code": "3146", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3146.jpg"}, {"code": "3147", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3147.jpg"}, {"code": "3148", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3148.jpg"}, {"code": "3149", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/3149.jpg"}, {"code": "3150", "name": "Oq", "cat": "oq", "price": "", "thick": "", "size": "", "img": "orakal/3150.jpg"}, {"code": "3151", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3151.jpg"}, {"code": "3152", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3152.jpg"}, {"code": "3153", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3153.jpg"}, {"code": "3155", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3155.jpg"}, {"code": "3157", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3157.jpg"}, {"code": "3158", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3158.jpg"}, {"code": "3159", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/3159.jpg"}, {"code": "3160", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3160.jpg"}, {"code": "3161", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3161.jpg"}, {"code": "3162", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3162.jpg"}, {"code": "3163", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3163.jpg"}, {"code": "3166", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3166.jpg"}, {"code": "3168", "name": "Qora", "cat": "qora", "price": "", "thick": "", "size": "", "img": "orakal/3168.jpg"}, {"code": "3171", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3171.jpg"}, {"code": "3172", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3172.jpg"}, {"code": "3173", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3173.jpg"}, {"code": "3174", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3174.jpg"}, {"code": "3175", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3175.jpg"}, {"code": "3176", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3176.jpg"}, {"code": "3178", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3178.jpg"}, {"code": "3179", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3179.jpg"}, {"code": "3180", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/3180.jpg"}, {"code": "3181", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3181.jpg"}, {"code": "3182", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3182.jpg"}, {"code": "3183", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3183.jpg"}, {"code": "3184", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3184.jpg"}, {"code": "3185", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3185.jpg"}, {"code": "3186", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3186.jpg"}, {"code": "3187", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3187.jpg"}, {"code": "3188", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3188.jpg"}, {"code": "3189", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3189.jpg"}, {"code": "3190", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3190.jpg"}, {"code": "3191", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3191.jpg"}, {"code": "3193", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/3193.jpg"}, {"code": "3194", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3194.jpg"}, {"code": "3195", "name": "Oq", "cat": "oq", "price": "", "thick": "", "size": "", "img": "orakal/3195.jpg"}, {"code": "3196", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3196.jpg"}, {"code": "3197", "name": "Sutrang", "cat": "sutrang", "price": "", "thick": "", "size": "", "img": "orakal/3197.jpg"}, {"code": "3198", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3198.jpg"}, {"code": "3200", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3200.jpg"}, {"code": "3201", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3201.jpg"}, {"code": "3202", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3202.jpg"}, {"code": "3203", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3203.jpg"}, {"code": "3207", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3207.jpg"}, {"code": "3208", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3208.jpg"}, {"code": "3210", "name": "Sutrang", "cat": "sutrang", "price": "", "thick": "", "size": "", "img": "orakal/3210.jpg"}, {"code": "3220", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3220.jpg"}, {"code": "3221", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3221.jpg"}, {"code": "3226", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3226.jpg"}, {"code": "3229", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3229.jpg"}, {"code": "3231", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3231.jpg"}, {"code": "3232", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3232.jpg"}, {"code": "3233", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3233.jpg"}, {"code": "3238", "name": "Qora", "cat": "qora", "price": "", "thick": "", "size": "", "img": "orakal/3238.jpg"}, {"code": "3361", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3361.jpg"}, {"code": "3363", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3363.jpg"}, {"code": "3366", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3366.jpg"}, {"code": "3367", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3367.jpg"}, {"code": "3368", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3368.jpg"}, {"code": "3369", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3369.jpg"}, {"code": "3370", "name": "Sutrang", "cat": "sutrang", "price": "", "thick": "", "size": "", "img": "orakal/3370.jpg"}, {"code": "3371", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/3371.jpg"}, {"code": "3372", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3372.jpg"}, {"code": "3373", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3373.jpg"}, {"code": "3374", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3374.jpg"}, {"code": "3375", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3375.jpg"}, {"code": "3376", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3376.jpg"}, {"code": "3377", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3377.jpg"}, {"code": "3379", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3379.jpg"}, {"code": "3380", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3380.jpg"}, {"code": "3381", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/3381.jpg"}, {"code": "3382", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/3382.jpg"}, {"code": "3383", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/3383.jpg"}, {"code": "3386", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/3386.jpg"}, {"code": "3388", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3388.jpg"}, {"code": "3389", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3389.jpg"}, {"code": "3390", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/3390.jpg"}, {"code": "3391", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3391.jpg"}, {"code": "3392", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3392.jpg"}, {"code": "3393", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3393.jpg"}, {"code": "3394", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3394.jpg"}, {"code": "3395", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3395.jpg"}, {"code": "3396", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3396.jpg"}, {"code": "3397", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/3397.jpg"}, {"code": "3398", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/3398.jpg"}, {"code": "8100", "name": "Sariq", "cat": "sariq", "price": "", "thick": "", "size": "", "img": "orakal/8100.jpg"}, {"code": "8110", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/8110.jpg"}, {"code": "8112", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/8112.jpg"}, {"code": "8113", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/8113.jpg"}, {"code": "8116", "name": "To'q sariq", "cat": "toq", "price": "", "thick": "", "size": "", "img": "orakal/8116.jpg"}, {"code": "8117", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/8117.jpg"}, {"code": "8118", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/8118.jpg"}, {"code": "8119", "name": "Pushti", "cat": "pushti", "price": "", "thick": "", "size": "", "img": "orakal/8119.jpg"}, {"code": "8120", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/8120.jpg"}, {"code": "8121", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/8121.jpg"}, {"code": "8126", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/8126.jpg"}, {"code": "8127", "name": "Qizil", "cat": "qizil", "price": "", "thick": "", "size": "", "img": "orakal/8127.jpg"}, {"code": "8130", "name": "Qora", "cat": "qora", "price": "", "thick": "", "size": "", "img": "orakal/8130.jpg"}, {"code": "8132", "name": "Kulrang", "cat": "kulrang", "price": "", "thick": "", "size": "", "img": "orakal/8132.jpg"}, {"code": "8133", "name": "Qora", "cat": "qora", "price": "", "thick": "", "size": "", "img": "orakal/8133.jpg"}, {"code": "8135", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/8135.jpg"}, {"code": "8138", "name": "Oq", "cat": "oq", "price": "", "thick": "", "size": "", "img": "orakal/8138.jpg"}, {"code": "8140", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/8140.jpg"}, {"code": "8143", "name": "Yashil", "cat": "yashil", "price": "", "thick": "", "size": "", "img": "orakal/8143.jpg"}, {"code": "8152", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/8152.jpg"}, {"code": "8180", "name": "Binafsha", "cat": "binafsha", "price": "", "thick": "", "size": "", "img": "orakal/8180.jpg"}, {"code": "8188", "name": "Jigarrang", "cat": "jigarrang", "price": "", "thick": "", "size": "", "img": "orakal/8188.jpg"}, {"code": "8189", "name": "Ko'k", "cat": "kok", "price": "", "thick": "", "size": "", "img": "orakal/8189.jpg"}];
+const CATS_DIOD=[{"id": "all", "label": "Hammasi"}, {"id": "5054", "label": "5054"}, {"id": "lenta", "label": "Lenta diod"}, {"id": "neon", "label": "Neon"}, {"id": "pixel", "label": "Pixel"}, {"id": "rgb", "label": "RGB"}, {"id": "220v", "label": "220V"}, {"id": "lupa", "label": "Lupa"}, {"id": "mini", "label": "Mini diod"}, {"id": "ortacha", "label": "O'rtacha"}];
+const THUMBS_DIOD=["diod/diod1.jpg", "diod/diod14.jpg", "diod/diod18.jpg", "diod/diod21.jpg", "diod/diod2.jpg"];
+const PRODUCTS_DIOD=[{"code": "5054", "name": "Qizil", "cat": "5054", "type": "5054", "attr": "Qizil", "attrLabel": "Rang", "price": "", "img": "diod/diod1.jpg"}, {"code": "RGB", "name": "RGB", "cat": "rgb", "type": "RGB", "attr": "RGB", "attrLabel": "Rang", "price": "", "img": "diod/diod2.jpg"}, {"code": "5054", "name": "To'q sariq", "cat": "5054", "type": "5054", "attr": "To'q sariq", "attrLabel": "Rang", "price": "", "img": "diod/diod3.jpg"}, {"code": "5054", "name": "Yashil", "cat": "5054", "type": "5054", "attr": "Yashil", "attrLabel": "Rang", "price": "", "img": "diod/diod4.jpg"}, {"code": "220V", "name": "Oq germetik", "cat": "220v", "type": "220V", "attr": "Oq germetik", "attrLabel": "Rang", "price": "", "img": "diod/diod5.jpg"}, {"code": "220V", "name": "Oq oddiy", "cat": "220v", "type": "220V", "attr": "Oq oddiy", "attrLabel": "Rang", "price": "", "img": "diod/diod6.jpg"}, {"code": "5054", "name": "Qizil", "cat": "5054", "type": "5054", "attr": "Qizil", "attrLabel": "Rang", "price": "", "img": "diod/diod7.jpg"}, {"code": "Lupa", "name": "Oq lupa", "cat": "lupa", "type": "Lupa", "attr": "Oq lupa", "attrLabel": "Rang", "price": "", "img": "diod/diod8.jpg"}, {"code": "Lupa", "name": "Mini lupa", "cat": "lupa", "type": "Lupa", "attr": "Mini lupa", "attrLabel": "Rang", "price": "", "img": "diod/diod9.jpg"}, {"code": "Mini diod", "name": "Och sariq", "cat": "mini", "type": "Mini diod", "attr": "Och sariq", "attrLabel": "Rang", "price": "", "img": "diod/diod10.jpg"}, {"code": "5054", "name": "Och sariq", "cat": "5054", "type": "5054", "attr": "Och sariq", "attrLabel": "Rang", "price": "", "img": "diod/diod11.jpg"}, {"code": "5054", "name": "Oq", "cat": "5054", "type": "5054", "attr": "Oq", "attrLabel": "Rang", "price": "", "img": "diod/diod12.jpg"}, {"code": "O'rtacha", "name": "Oq", "cat": "ortacha", "type": "O'rtacha", "attr": "Oq", "attrLabel": "Rang", "price": "", "img": "diod/diod13.jpg"}, {"code": "Pixel", "name": "Oq", "cat": "pixel", "type": "Pixel", "attr": "Oq", "attrLabel": "Rang", "price": "", "img": "diod/diod14.jpg"}, {"code": "Pixel", "name": "Qizil", "cat": "pixel", "type": "Pixel", "attr": "Qizil", "attrLabel": "Rang", "price": "", "img": "diod/diod15.jpg"}, {"code": "Pixel", "name": "Sariq", "cat": "pixel", "type": "Pixel", "attr": "Sariq", "attrLabel": "Rang", "price": "", "img": "diod/diod16.jpg"}, {"code": "Pixel", "name": "Yashil", "cat": "pixel", "type": "Pixel", "attr": "Yashil", "attrLabel": "Rang", "price": "", "img": "diod/diod17.jpg"}, {"code": "Lenta diod", "name": "2700k 120D", "cat": "lenta", "type": "Lenta diod", "attr": "2700k 120D", "attrLabel": "Nomi", "price": "", "img": "diod/diod18.jpg"}, {"code": "Lenta diod", "name": "2700k 320D", "cat": "lenta", "type": "Lenta diod", "attr": "2700k 320D", "attrLabel": "Nomi", "price": "", "img": "diod/diod19.jpg"}, {"code": "Lenta diod", "name": "4000k 120D", "cat": "lenta", "type": "Lenta diod", "attr": "4000k 120D", "attrLabel": "Nomi", "price": "", "img": "diod/diod20.jpg"}, {"code": "Neon", "name": "Blue", "cat": "neon", "type": "Neon", "attr": "Blue", "attrLabel": "Nomi", "price": "", "img": "diod/diod21.jpg"}, {"code": "Neon", "name": "Green", "cat": "neon", "type": "Neon", "attr": "Green", "attrLabel": "Nomi", "price": "", "img": "diod/diod22.jpg"}, {"code": "Lenta diod", "name": "Ice blue 120D", "cat": "lenta", "type": "Lenta diod", "attr": "Ice blue 120D", "attrLabel": "Nomi", "price": "", "img": "diod/diod23.jpg"}, {"code": "Neon", "name": "Ice blue", "cat": "neon", "type": "Neon", "attr": "Ice blue", "attrLabel": "Nomi", "price": "", "img": "diod/diod24.jpg"}, {"code": "Neon", "name": "Lemon yellow", "cat": "neon", "type": "Neon", "attr": "Lemon yellow", "attrLabel": "Nomi", "price": "", "img": "diod/diod25.jpg"}, {"code": "Neon", "name": "Orange", "cat": "neon", "type": "Neon", "attr": "Orange", "attrLabel": "Nomi", "price": "", "img": "diod/diod26.jpg"}, {"code": "Lenta diod", "name": "Pink 120D", "cat": "lenta", "type": "Lenta diod", "attr": "Pink 120D", "attrLabel": "Nomi", "price": "", "img": "diod/diod27.jpg"}, {"code": "Neon", "name": "Pink", "cat": "neon", "type": "Neon", "attr": "Pink", "attrLabel": "Nomi", "price": "", "img": "diod/diod28.jpg"}, {"code": "Neon", "name": "Purple", "cat": "neon", "type": "Neon", "attr": "Purple", "attrLabel": "Nomi", "price": "", "img": "diod/diod29.jpg"}, {"code": "Lenta diod", "name": "Red 120D", "cat": "lenta", "type": "Lenta diod", "attr": "Red 120D", "attrLabel": "Nomi", "price": "", "img": "diod/diod30.jpg"}, {"code": "Neon", "name": "Red", "cat": "neon", "type": "Neon", "attr": "Red", "attrLabel": "Nomi", "price": "", "img": "diod/diod31.jpg"}, {"code": "Lenta diod", "name": "White light 320D", "cat": "lenta", "type": "Lenta diod", "attr": "White light 320D", "attrLabel": "Nomi", "price": "", "img": "diod/diod32.jpg"}, {"code": "Neon", "name": "White", "cat": "neon", "type": "Neon", "attr": "White", "attrLabel": "Nomi", "price": "", "img": "diod/diod33.jpg"}, {"code": "Neon", "name": "Yellow", "cat": "neon", "type": "Neon", "attr": "Yellow", "attrLabel": "Nomi", "price": "", "img": "diod/diod34.jpg"}];
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#16181F');tg.setBackgroundColor('#0F1015');}catch(e){}}
+const hap=t=>{try{tg&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+
+// HOME tiles
+const tileData=[
+ {id:'akril',k:'27 rang',t:'Akril',n:"Rangli akril listlar",img:true,thumbs:THUMBS},
+ {id:'orakal',k:'175 rang',t:'Orakal',n:"Plyonka / orakal",img:true,thumbs:THUMBS_OR},
+ {id:'diod',k:'9 kategoriya',t:'Diod',n:"Yorug'lik diodlari",img:true,thumbs:THUMBS_DIOD},
+];
+const tiles=document.getElementById('tiles');
+tileData.forEach(td=>{
+ const el=document.createElement('div'); el.className='tile'+(td.soon?' soon':'');
+ let bg;
+ if(td.img){bg=`<div class="swrow">${td.thumbs.slice(0,5).map(s=>`<div style="background:url('${s}') center/cover"></div>`).join('')}</div><div class="scrim-grad"></div>`;}
+ else{bg=`<div class="bgc" style="background:${td.grad}"></div><div class="scrim-grad"></div>`;}
+ el.innerHTML=bg+`<div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div>
+   <div class="body"><div class="k">${td.k}${td.soon?' <span class="tag">TEZ ORADA</span>':''}</div><div class="t">${td.t}</div><div class="n">${td.n}</div></div>`;
+ el.onclick=()=>{hap();go(td.id)};
+ tiles.appendChild(el);
+});
+
+// NAV
+function go(v){
+ hap();
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+ document.getElementById('v-'+v).classList.add('on');
+ window.scrollTo(0,0);
+ if(CATALOG[v]&&!CATALOG[v].inited){initCatalog(v);CATALOG[v].inited=true;}
+ updFab();
+}
+
+// CATALOG (akril + orakal)
+const CATALOG={
+ akril :{products:PRODUCTS,     cats:CATS,      unit:'RANG', ids:{cats:'cats',   q:'q',   cnt:'cnt',   grid:'grid',   sub:'ak-sub'}, state:{cat:'all',q:''}, inited:false},
+ orakal:{products:PRODUCTS_OR,  cats:CATS_OR,   unit:'RANG', ids:{cats:'or-cats',q:'or-q',cnt:'or-cnt',grid:'or-grid',sub:'or-sub'}, state:{cat:'all',q:''}, inited:false},
+ diod  :{products:PRODUCTS_DIOD,cats:CATS_DIOD, unit:'XIL',  ids:{cats:'di-cats',q:'di-q',cnt:'di-cnt',grid:'di-grid',sub:'di-sub'}, state:{cat:'all',q:''}, inited:false}
+};
+function initCatalog(key){
+ const C=CATALOG[key],ids=C.ids,cbox=document.getElementById(ids.cats);
+ C.cats.forEach(c=>{const b=document.createElement('button');b.className='cat'+(c.id==='all'?' on':'');b.textContent=c.label;
+  b.onclick=()=>{C.state.cat=c.id;hap();[...cbox.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');renderCatalog(key);};cbox.appendChild(b);});
+ document.getElementById(ids.sub).textContent=C.products.length+' '+C.unit;
+ document.getElementById(ids.q).addEventListener('input',e=>{C.state.q=e.target.value;renderCatalog(key);});
+ renderCatalog(key);
+}
+function renderCatalog(key){
+ const C=CATALOG[key],ids=C.ids,q=C.state.q.trim().toLowerCase();
+ const list=C.products.filter(p=>(C.state.cat==='all'||p.cat===C.state.cat)&&(!q||p.code.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)));
+ const g=document.getElementById(ids.grid);
+ document.getElementById(ids.cnt).textContent=list.length+' ta';g.innerHTML='';
+ if(!list.length){g.innerHTML='<div class="empty">Bunday kod topilmadi.<br>Boshqa kod kiriting.</div>';return;}
+ list.forEach(p=>{const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<div class="chip"><img loading="lazy" src="${p.img}"></div><div class="info"><div class="code">${p.code}</div><div class="name">${p.name}</div>${p.price?`<div class="price">${p.price}</div>`:''}</div>`;
+  d.onclick=()=>openDetail(p);g.appendChild(d);});
+}
+
+// DETAIL
+let cur=null;
+function openDetail(p){cur=p;
+ document.getElementById('dimg').innerHTML=`<img src="${p.img}">`;
+ document.getElementById('dcode').textContent=p.code;
+ document.getElementById('dname').textContent=p.name;
+ document.getElementById('dprice').textContent=p.price||'';
+ document.querySelector('.prow').style.display=p.price?'':'none';
+ const R=(k,v)=>`<div class="row"><span class="k">${k}</span><span class="v" style="font-family:Inter">${v}</span></div>`;
+ let r='';
+ if(p.thick)r+=`<div class="row"><span class="k">Qalinligi</span><span class="v">${p.thick}</span></div>`;
+ if(p.size)r+=`<div class="row"><span class="k">O'lchami</span><span class="v">${p.size}</span></div>`;
+ if(p.type)r+=R('Kategoriya',p.type);
+ if(p.attr)r+=R(p.attrLabel||'Rang',p.attr);
+ if(!p.type)r+=R('Kategoriya',p.name);
+ document.getElementById('drows').innerHTML=r;
+ openSheet('detail');
+}
+
+// CART
+let cart=[];
+function addCart(){cart.push({code:cur.code,name:cur.name,img:cur.img,price:cur.price});hap('medium');updFab();closeSheets();}
+function updFab(){document.getElementById('fabn').textContent=cart.length;
+ const onCat=['v-akril','v-orakal','v-diod'].some(id=>document.getElementById(id).classList.contains('on'));
+ document.getElementById('fab').classList.toggle('on',cart.length>0&&onCat);}
+function openCart(){
+ document.getElementById('cartBody').style.display='block';document.getElementById('cartDone').style.display='none';
+ const b=document.getElementById('cartList');b.innerHTML='';
+ if(!cart.length)b.innerHTML='<div class="empty">Savat bo\'sh.</div>';
+ cart.forEach((it,i)=>{const r=document.createElement('div');r.className='citem';
+  r.innerHTML=`<img src="${it.img}"><div class="t"><b>${it.code}</b><small>${it.name} · ${it.price}</small></div><button class="rm">×</button>`;
+  r.querySelector('.rm').onclick=()=>{cart.splice(i,1);hap();updFab();openCart();};b.appendChild(r);});
+ openSheet('cart');
+}
+function sendOrder(){
+ if(!cart.length)return;
+ const u=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
+ const payload={type:'order',shop:SHOP.name,name:(document.getElementById('oName').value||'').trim()||u.first_name||'',phone:(document.getElementById('oPhone').value||'').trim(),username:u.username||'',items:cart.map(i=>({code:i.code,name:i.name}))};
+ const btn=document.getElementById('oBtn');btn.textContent='Yuborilmoqda…';btn.disabled=true;
+ const done=()=>{hap('medium');cart=[];updFab();document.getElementById('cartBody').style.display='none';document.getElementById('cartDone').style.display='block';btn.textContent='Buyurtmani yuborish';btn.disabled=false;};
+ if(SHOP.relay){fetch(SHOP.relay,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(done).catch(done);}
+ else if(tg&&tg.sendData){tg.sendData(JSON.stringify(payload));}
+ else{done();}
+}
+function contactMgr(){openTG('https://t.me/'+SHOP.manager);}
+function openTG(u){hap();if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
+function openLink(u){hap();if(tg&&tg.openLink)tg.openLink(u);else window.open(u,'_blank');}
+function openSheet(id){document.getElementById('scrim').classList.add('on');document.getElementById(id).classList.add('on');}
+function closeSheets(){document.getElementById('scrim').classList.remove('on');['detail','cart'].forEach(id=>document.getElementById(id).classList.remove('on'));}(function(){
+ let done=false;
+ const hideSplash=()=>{if(done)return;done=true;document.getElementById('splash').classList.add('hide');};
+ window.addEventListener('load',()=>setTimeout(hideSplash,550));
+ setTimeout(hideSplash,3500);   // himoya: qanday bo'lmasin yopiladi
+})();
+</script></body></html>
